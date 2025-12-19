@@ -1,0 +1,35 @@
+---
+import { personalInfo } from '../data/info';
+
+// Desestructuramos para tener código más limpio
+const { name, role, about, socials } = personalInfo;
+---
+
+<section id="inicio" class="hero min-h-screen bg-base-200">
+  <div class="hero-content text-center">
+    <div class="max-w-md">
+      <div class="avatar mb-8">
+        <div class="w-32 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt={name} />
+        </div>
+      </div>
+
+      <h1 class="text-5xl font-bold mb-4">
+        Hola, soy <span class="text-primary">{name}</span>
+      </h1>
+      
+      <h2 class="text-2xl font-semibold opacity-80 mb-6">{role}</h2>
+      
+      <p class="py-6 text-lg leading-relaxed text-base-content/80">
+        {about}
+      </p>
+      
+      <div class="flex gap-4 justify-center">
+        <a href="#proyectos" class="btn btn-primary">Ver Proyectos</a>
+        <a href={socials.github} target="_blank" rel="noreferrer" class="btn btn-outline">
+            GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

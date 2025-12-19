@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Navbar } from '../components/Navbar.jsx';
+import Hero from '../components/Hero.astro';
+import ProjectsSection from '../components/ProjectsSection.astro';
+import Experience from '../components/Experience.astro'; 
+import Footer from '../components/Footer.astro';
+import { personalInfo } from '../data/info';
+---
+
+<Layout title={`Portafolio de ${personalInfo.name}`} description={personalInfo.about}>
+	<Navbar />
+	
+	<main>
+		<Hero />
+		<Experience /> 
+		<ProjectsSection />
+    </main>
+	<Footer />
+</Layout>

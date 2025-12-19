@@ -1,0 +1,56 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  tags: string[];
+  image?: string;
+  link?: string;
+  github?: string;
+  // Agregamos esto a la interface Props AQUÍ:
+  credentials?: {
+    username: string;
+    password: string;
+  };
+}
+
+const { title, description, tags, image, link, github, credentials } = Astro.props;
+
+// Lógica de imagen mágica (si la usas)
+let imageUrl = image || "/images/placeholder.webp";
+if (!image && link) {
+  const encodedUrl = encodeURIComponent(link);
+  imageUrl = `https://s0.wp.com/mshots/v1/${encodedUrl}?w=800&h=500`;
+}
+---
+
+<div class="card bg-base-100 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 border border-base-300">
+  <figure class="h-48 overflow-hidden relative group">
+    <img src={imageUrl} alt={title} class="w-full h-full object-cover" />
+  </figure>
+  
+  <div class="card-body">
+    <h2 class="card-title text-primary">{title}</h2>
+    <p class="text-base-content/70 text-sm mb-4 line-clamp-3">{description}</p>
+
+    {/* AQUÍ VA EL BLOQUE DE CREDENCIALES QUE HICISTE */}
+    {credentials && (
+        <div class="alert alert-info py-2 px-3 text-xs mt-2 rounded-lg bg-base-200 border border-base-300 text-base-content/80">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="stroke-current shrink-0 w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          <div class="flex flex-col gap-0.5">
+            <span class="font-bold opacity-70">Acceso de Prueba:</span>
+            <code class="bg-base-100 px-1 rounded select-all">User: {credentials.username}</code>
+            <code class="bg-base-100 px-1 rounded select-all">Pass: {credentials.password}</code>
+          </div>
+        </div>
+    )}
+
+    <div class="card-actions justify-end mt-4 flex-wrap">
+      {tags.map((tag) => <div class="badge badge-outline badge-sm">{tag}</div>)}
+    </div>
+
+    <div class="flex gap-3 mt-4 pt-4 border-t border-base-200">
+        {link && <a href={link} target="_blank" class="btn btn-sm btn-primary flex-1">Demo</a>}
+        {github && <a href={github} target="_blank" class="btn btn-sm btn-ghost flex-1">Código</a>}
+    </div>
+  </div>
+</div>

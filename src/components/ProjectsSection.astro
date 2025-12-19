@@ -1,0 +1,23 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import { projects } from '../data/info';
+---
+
+<section id="proyectos" class="py-20 px-4 max-w-6xl mx-auto">
+    <h2 class="text-4xl font-bold text-center mb-12">
+        Mis <span class="text-primary">Proyectos</span>
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {projects.map((project) => (
+            <ProjectCard 
+                title={project.title}
+                description={project.description}
+                tags={project.tags}
+                link={project.link}
+                github={project.github}
+                credentials={project.credentials}
+            />
+        ))}
+    </div>
+</section>
